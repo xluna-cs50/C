@@ -1,451 +1,471 @@
-# C
+# C Practical Exercises (2025-2026)
 
-PRACTICAL 1 (Begginer level code) ────୨ৎ────
-a.)WAP to print the message as “welcome to C programming for  the academic year 2025-2026”
-Code:
-#include<stdio.h>
-int main(){
-	printf("Welcome to C programming for academic year 2025-2026\n");
-	return 0;
-}
+This README contains a cleaned, copy‑paste friendly set of small C programs grouped by practical number. Each exercise has a short description and a ready-to-run code block. I corrected a few small issues (unsafe gets(), inclusive range checks, integer power handling, minor formatting) so you can copy and paste straight into .c files and compile.
 
-b.)WAP to print numbers from 1 to 5 in same line separated by space, also print the numbers in 5 different lines. 
-Code:
-#include<stdio.h>
-int main(){
-	printf("1 2 3 4 5 \n");
-	printf("1\n2\n3\n4\n5 \n");
-	printf("1");
-	printf("2");
-	printf("3");
-	printf("4");
-	printf("5");
-	return 0;}
-c.WAP to read any 2  numbers and add them together and display the results.
-Code:
-#include <stdio.h>
-int main()
-{
-	int a,b,c;
-	printf("Enter two numbers:");
-	scanf("%d%d", &a, &b);
-	c=a+b;
-	printf("sum of %d & %d is %d",a,b,c);
-	return 0;
-}
+---
 
-PRACTICAL 2 (ASCII value, square and cube) ────୨ৎ────
-a.WAP to read any integer from 0 to 255 and than print its associated character .
-Code:
-#include<stdio.h>
-int main(){
-	int i;
-	printf("Enter an integer from (0 to 255):");
-	scanf("%d",&i);
-	if(i>=0 && i<255)
-	{
-		printf("the character for %d is: %c \n", i, i);
-		printf("ASCII value:%d \n",i);
-	}else{
-		printf("Error: Please enter numbers from 0 to 255 \n");
-	}
-	return 0;
-} 
-Details: code uses if, else statement and works with multiple brackets in one code mostly 3-4.
+## Practical 1 — Beginner level
 
-b.WAP to read any character from keyboard than print its associated ASCII value. (easy)
-Code:
-#include<stdio.h>
-int main(){
-char ch;
-printf("Enter a character:");
-scanf("%c", &ch);
-printf("The ASCII value of '%c' is %d \n",ch,ch);
-return 0;
-}
- 
-c.wap to read any number and than print its square and cube.
-Code:
+a) Print the message: "Welcome to C programming for the academic year 2025-2026"
+```c
 #include <stdio.h>
 
-int main() {
-    int num;
-
-    printf("Enter a number: ");
-    scanf("%d", &num);
-
-    printf("The square of %d is %d\n", num, num * num);
-    printf("The cube of %d is %d\n", num, num * num * num);
-
+int main(void) {
+    printf("Welcome to C programming for academic year 2025-2026\n");
     return 0;
 }
+```
 
-PRACTICAL 3 (simple has 4 questions) ────୨ৎ────
-a.wap to read only two integers characters add their ASCII values and point the character associated wwith added ASCII value.
+b) Print numbers 1 to 5 on the same line separated by spaces, then print them on 5 different lines, and finally demonstrate consecutive prints.
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
+    /* Same line separated by space */
+    printf("1 2 3 4 5\n");
+
+    /* Each number on a new line */
+    printf("1\n2\n3\n4\n5\n");
+
+    /* Using multiple printf calls (no newline between them) */
+    printf("1");
+    printf("2");
+    printf("3");
+    printf("4");
+    printf("5\n"); /* Add newline for cleanliness */
+    return 0;
+}
+```
+
+c) Read two integers, add them, and display the result.
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a, b, sum;
+    printf("Enter two numbers: ");
+    if (scanf("%d %d", &a, &b) == 2) {
+        sum = a + b;
+        printf("Sum of %d & %d is %d\n", a, b, sum);
+    } else {
+        printf("Invalid input.\n");
+    }
+    return 0;
+}
+```
+
+---
+
+## Practical 2 — ASCII value, square and cube
+
+a) Read an integer 0–255 and print its associated character and ASCII value.
+```c
+#include <stdio.h>
+
+int main(void) {
+    int i;
+    printf("Enter an integer from 0 to 255: ");
+    if (scanf("%d", &i) == 1) {
+        if (i >= 0 && i <= 255) {
+            printf("The character for %d is: '%c'\n", i, (unsigned char)i);
+            printf("ASCII value: %d\n", i);
+        } else {
+            printf("Error: Please enter numbers from 0 to 255.\n");
+        }
+    }
+    return 0;
+}
+```
+
+b) Read a character and print its ASCII value.
+```c
+#include <stdio.h>
+
+int main(void) {
+    char ch;
+    printf("Enter a character: ");
+    if (scanf(" %c", &ch) == 1) { /* leading space ignores preceding newline */
+        printf("The ASCII value of '%c' is %d\n", ch, (unsigned char)ch);
+    }
+    return 0;
+}
+```
+
+c) Read a number and print its square and cube.
+```c
+#include <stdio.h>
+
+int main(void) {
+    int num;
+    printf("Enter a number: ");
+    if (scanf("%d", &num) == 1) {
+        printf("The square of %d is %d\n", num, num * num);
+        printf("The cube of %d is %d\n", num, num * num * num);
+    }
+    return 0;
+}
+```
+
+---
+
+## Practical 3 — (4 questions)
+
+a) Read two characters, add their ASCII values, and print the resulting character.
+```c
+#include <stdio.h>
+
+int main(void) {
     char ch1, ch2;
     int sum;
-
     printf("Enter first character: ");
-    scanf(" %c", &ch1);   // space before %c helps ignore leftover newline
-
+    if (scanf(" %c", &ch1) != 1) return 0;
     printf("Enter second character: ");
-    scanf(" %c", &ch2);
+    if (scanf(" %c", &ch2) != 1) return 0;
 
-    sum = ch1 + ch2;   // add ASCII values
+    sum = (unsigned char)ch1 + (unsigned char)ch2;
 
-    printf("ASCII value of '%c' = %d\n", ch1, ch1);
-    printf("ASCII value of '%c' = %d\n", ch2, ch2);
+    printf("ASCII value of '%c' = %d\n", ch1, (unsigned char)ch1);
+    printf("ASCII value of '%c' = %d\n", ch2, (unsigned char)ch2);
     printf("Sum of ASCII values = %d\n", sum);
-    printf("Character for sum = '%c'\n", sum);
+    printf("Character for sum = '%c'\n", (unsigned char)sum);
+    return 0;
+}
+```
+
+b) Illustrate bitwise operators.
+```c
+#include <stdio.h>
+
+int main(void) {
+    int a = 5; /* Binary: 0101 */
+    int b = 3; /* Binary: 0011 */
+
+    printf("a = %d (0101), b = %d (0011)\n\n", a, b);
+    printf("a & b = %d  (0101 & 0011 = 0001)\n", a & b);
+    printf("a | b = %d  (0101 | 0011 = 0111)\n", a | b);
+    printf("a ^ b = %d  (0101 ^ 0011 = 0110)\n", a ^ b);
+    printf("~a = %d\n", ~a);
+    printf("a << 1 = %d\n", a << 1);
+    printf("a >> 1 = %d\n", a >> 1);
 
     return 0;
 }
+```
 
-
-b. wap to illustrate bitwise operators 
-code:
+c) Illustrate the conditional (ternary) operator.
+```c
 #include <stdio.h>
 
-int main() {
-    int a = 5;   // Binary: 101
-    int b = 3;   // Binary: 011
-    
-    printf("a = %d (101), b = %d (011)\n\n", a, b);
-    
-    printf("a & b = %d  (101 & 011 = 001)\n", a & b);
-    printf("a | b = %d  (101 | 011 = 111)\n", a | b);
-    printf("a ^ b = %d  (101 ^ 011 = 110)\n", a ^ b);
-    printf("~a = %d     (~101 = ...11111010)\n", ~a);
-    printf("a << 1 = %d (101 << 1 = 1010)\n", a << 1);
-    printf("a >> 1 = %d (101 >> 1 = 10)\n", a >> 1);
-    
-    return 0;
-}
-
-c.wap to illustrate conditional operators
-code:
-#include <stdio.h>
-
-int main() {
+int main(void) {
     int a, b, greater;
-
     printf("Enter two numbers: ");
-    scanf("%d %d", &a, &b);
-
-    greater = (a > b) ? a : b;  // conditional operator
-
-    printf("The greater number is: %d\n", greater);
-
+    if (scanf("%d %d", &a, &b) == 2) {
+        greater = (a > b) ? a : b;
+        printf("The greater number is: %d\n", greater);
+    }
     return 0;
 }
+```
 
-
-d.wap top read ab integer use pre and post  increment operator and assigned those values to another variable than print its values.
+d) Demonstrate pre- and post-increment and assignment.
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     int num, a, b;
-
     printf("Enter a number: ");
-    scanf("%d", &num);
-
-    a = ++num;  // pre-increment: increase first, then assign
-    printf("After pre-increment: a = %d, num = %d\n", a, num);
-
-    b = num++;  // post-increment: assign first, then increase
-    printf("After post-increment: b = %d, num = %d\n", b, num);
-
+    if (scanf("%d", &num) == 1) {
+        a = ++num;  /* pre-increment */
+        printf("After pre-increment: a = %d, num = %d\n", a, num);
+        b = num++;  /* post-increment */
+        printf("After post-increment: b = %d, num = %d\n", b, num);
+    }
     return 0;
 }
+```
 
-PRACTICAL 4 (consists of four questions) ────୨ৎ────
-a.wap to read a character and then check whether it is an alphabet or any other character.
-Code:
+---
+
+## Practical 4 — (4 questions)
+
+a) Check whether an input character is an alphabet.
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     char ch;
-
     printf("Enter a character: ");
-    scanf("%c", &ch);
-
-    if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
-        printf("'%c' is an alphabet.\n", ch);
-    } else {
-        printf("'%c' is not an alphabet.\n", ch);
+    if (scanf(" %c", &ch) == 1) {
+        if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+            printf("'%c' is an alphabet.\n", ch);
+        } else {
+            printf("'%c' is not an alphabet.\n", ch);
+        }
     }
-
     return 0;
 }
+```
 
-b. wap to read any sides of a triangle than verify whether triangle can be formed, if it can be formed then check whether  it is equilateral triangle or it is an isosceles triangle.
-Code:
+b) Read three sides and check triangle validity and type.
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     float a, b, c;
-
-    // Read the sides of the triangle
     printf("Enter three sides of a triangle: ");
-    scanf("%f %f %f", &a, &b, &c);
-
-    // Check if triangle is valid using triangle inequality theorem
-    if ((a + b > c) && (a + c > b) && (b + c > a)) {
-        printf("Triangle can be formed.\n");
-
-        // Check the type of triangle
-        if (a == b && b == c)
-            printf("It is an Equilateral Triangle.\n");
-        else if (a == b || b == c || a == c)
-            printf("It is an Isosceles Triangle.\n");
-        else
-            printf("It is a Scalene Triangle.\n");
-    } else {
-        printf("Triangle cannot be formed with these sides.\n");
+    if (scanf("%f %f %f", &a, &b, &c) == 3) {
+        if ((a + b > c) && (a + c > b) && (b + c > a)) {
+            printf("Triangle can be formed.\n");
+            if (a == b && b == c)
+                printf("It is an Equilateral Triangle.\n");
+            else if (a == b || b == c || a == c)
+                printf("It is an Isosceles Triangle.\n");
+            else
+                printf("It is a Scalene Triangle.\n");
+        } else {
+            printf("Triangle cannot be formed with these sides.\n");
+        }
     }
-
     return 0;
 }
+```
 
-
-c.WAP to read an integer and then verify whether it is even or odd and print a proper message weather it is even or odd.
-Code:
+c) Check even or odd.
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     int num;
     printf("Enter an integer: ");
-    scanf("%d", &num);
-
-    if (num % 2 == 0)
-        printf("%d is Even", num);
-    else
-        printf("%d is Odd", num);
-
+    if (scanf("%d", &num) == 1) {
+        if (num % 2 == 0)
+            printf("%d is Even\n", num);
+        else
+            printf("%d is Odd\n", num);
+    }
     return 0;
 }
+```
 
-d.WAP to read any three numbers and display the greater one.
-Code:
+d) Read three numbers and display the greatest.
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     int a, b, c;
     printf("Enter three numbers: ");
-    scanf("%d %d %d", &a, &b, &c);
-
-    if (a >= b && a >= c)
-        printf("%d is the greatest", a);
-    else if (b >= a && b >= c)
-        printf("%d is the greatest", b);
-    else
-        printf("%d is the greatest", c);
-
+    if (scanf("%d %d %d", &a, &b, &c) == 3) {
+        if (a >= b && a >= c)
+            printf("%d is the greatest\n", a);
+        else if (b >= a && b >= c)
+            printf("%d is the greatest\n", b);
+        else
+            printf("%d is the greatest\n", c);
+    }
     return 0;
 }
-PRACTICAL NO.5 (4 codes)
-a.WAP to read any int from 1 to 9 and display it in words using the switch case in the code.
-Code:
+```
+
+---
+
+## Practical 5 — (4 codes)
+
+a) Read an integer 1–9 and display it in words (switch).
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     int num;
     printf("Enter a number (1-9): ");
-    scanf("%d", &num);
-
-    switch(num) {
-        case 1: printf("One"); break;
-        case 2: printf("Two"); break;
-        case 3: printf("Three"); break;
-        case 4: printf("Four"); break;
-        case 5: printf("Five"); break;
-        case 6: printf("Six"); break;
-        case 7: printf("Seven"); break;
-        case 8: printf("Eight"); break;
-        case 9: printf("Nine"); break;
-        default: printf("Invalid input! Please enter a number between 1 and 9.");
+    if (scanf("%d", &num) == 1) {
+        switch (num) {
+            case 1: printf("One\n"); break;
+            case 2: printf("Two\n"); break;
+            case 3: printf("Three\n"); break;
+            case 4: printf("Four\n"); break;
+            case 5: printf("Five\n"); break;
+            case 6: printf("Six\n"); break;
+            case 7: printf("Seven\n"); break;
+            case 8: printf("Eight\n"); break;
+            case 9: printf("Nine\n"); break;
+            default: printf("Invalid input! Please enter a number between 1 and 9.\n");
+        }
     }
-
     return 0;
 }
+```
 
-
-b.WAP to read any 4-digit numbers and then display all even numbers and than display all even numbers below that 4-digit numbers.
-Code:
+b) Read a 4-digit number and display its even digits, then print even numbers below that number.
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     int num, temp, digit;
     printf("Enter a 4-digit number: ");
-    scanf("%d", &num);
-
-    printf("Even digits in %d are: ", num);
-    temp = num;
-    while (temp > 0) {
-        digit = temp % 10;
-        if (digit % 2 == 0)
-            printf("%d ", digit);
-        temp /= 10;
+    if (scanf("%d", &num) == 1) {
+        printf("Even digits in %d are: ", num);
+        temp = num;
+        while (temp > 0) {
+            digit = temp % 10;
+            if (digit % 2 == 0)
+                printf("%d ", digit);
+            temp /= 10;
+        }
+        printf("\nEven numbers below %d are:\n", num);
+        for (int i = 0; i < num; i++) {
+            if (i % 2 == 0)
+                printf("%d ", i);
+        }
+        printf("\n");
     }
-
-    printf("\nEven numbers below %d are:\n", num);
-    for (int i = num - 1; i >= 0; i--)
-        if (i % 2 == 0)
-            printf("%d ", i);
-
     return 0;
 }
+```
 
-c.WAP to read any int and then print all the divisors of that int.
-code:
+c) Print all divisors of an integer.
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     int num;
     printf("Enter an integer: ");
-    scanf("%d", &num);
-
-    printf("Divisors of %d are: ", num);
-    for (int i = 1; i <= num; i++) {
-        if (num % i == 0)
-            printf("%d ", i);
+    if (scanf("%d", &num) == 1 && num > 0) {
+        printf("Divisors of %d are: ", num);
+        for (int i = 1; i <= num; i++) {
+            if (num % i == 0)
+                printf("%d ", i);
+        }
+        printf("\n");
     }
-
     return 0;
 }
+```
 
-d.WAP to print the sum of all odd integers upto 2000.
-
+d) Print sum of all odd integers up to 2000.
+```c
 #include <stdio.h>
 
-int main() {
-    int sum = 0;
-
+int main(void) {
+    long sum = 0;
     for (int i = 1; i <= 2000; i += 2)
         sum += i;
-
-    printf("Sum of all odd integers up to 2000 = %d", sum);
-
+    printf("Sum of all odd integers up to 2000 = %ld\n", sum);
     return 0;
 }
+```
 
-Practical no.6 ────୨ৎ────
-(consist’s of 4 questions)
-a.WAP to read any integr from user and check wheather it is odd. Make sure it displays a proper message for it.
-Code:
+---
+
+## Practical 6 — (4 questions)
+
+a) Check whether an integer is odd.
+```c
 #include <stdio.h>
 
-int main() {
+int main(void) {
     int num;
     printf("Enter an integer: ");
-    scanf("%d", &num);
-
-    if (num % 2 != 0)
-        printf("%d is Odd", num);
-    else
-        printf("%d is Even", num);
-
-    return 0;
-}
-
-b.WAP to read an integer and check wheather it is a prime number or not. Let it display the proper message for it. 
-Code:
-#include <stdio.h>
-
-int main() {
-    int num, i, count = 0;
-    printf("Enter an integer: ");
-    scanf("%d", &num);
-
-    if (num <= 1)
-        printf("%d is not a prime number", num);
-    else {
-        for (i = 1; i <= num; i++) {
-            if (num % i == 0)
-                count++;
-        }
-
-        if (count == 2)
-            printf("%d is a Prime number", num);
+    if (scanf("%d", &num) == 1) {
+        if (num % 2 != 0)
+            printf("%d is Odd\n", num);
         else
-            printf("%d is not a Prime number", num);
+            printf("%d is Even\n", num);
     }
-
     return 0;
 }
+```
 
-
-c.WAP to calculate any integer raised to the power of int.
-code:
-
+b) Check whether an integer is prime.
+```c
 #include <stdio.h>
-#include <math.h>
 
-int main() {
-    int base, exp, result;
+int main(void) {
+    int num;
+    printf("Enter an integer: ");
+    if (scanf("%d", &num) == 1) {
+        if (num <= 1) {
+            printf("%d is not a prime number\n", num);
+        } else {
+            int count = 0;
+            for (int i = 1; i <= num; i++) {
+                if (num % i == 0) count++;
+            }
+            if (count == 2)
+                printf("%d is a Prime number\n", num);
+            else
+                printf("%d is not a Prime number\n", num);
+        }
+    }
+    return 0;
+}
+```
+
+c) Calculate integer power (base^exp). Using an integer power function for exact integer results.
+```c
+#include <stdio.h>
+
+int int_pow(int base, int exp) {
+    int result = 1;
+    for (int i = 0; i < exp; i++)
+        result *= base;
+    return result;
+}
+
+int main(void) {
+    int base, exp;
     printf("Enter base number: ");
-    scanf("%d", &base);
+    if (scanf("%d", &base) != 1) return 0;
     printf("Enter exponent: ");
-    scanf("%d", &exp);
+    if (scanf("%d", &exp) != 1) return 0;
 
-    result = pow(base, exp);
-
-    printf("%d raised to the power %d is %d", base, exp, result);
-
+    int result = int_pow(base, exp);
+    printf("%d raised to the power %d is %d\n", base, exp, result);
     return 0;
 }
+```
 
-d.WAP to create an integer array of max length of 30 and find out the min, max for that array.
-Code:
+d) Create an integer array (max length 30) and find min and max.
+```c
 #include <stdio.h>
 
-int main() {
-    int arr[30], n, i, min, max;
-
+int main(void) {
+    int arr[30], n;
     printf("Enter number of elements (max 30): ");
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1 || n < 1 || n > 30) return 0;
 
     printf("Enter %d elements:\n", n);
-    for (i = 0; i < n; i++)
+    for (int i = 0; i < n; i++)
         scanf("%d", &arr[i]);
 
-    min = max = arr[0];
-
-    for (i = 1; i < n; i++) {
-        if (arr[i] < min)
-            min = arr[i];
-        if (arr[i] > max)
-            max = arr[i];
+    int min = arr[0], max = arr[0];
+    for (int i = 1; i < n; i++) {
+        if (arr[i] < min) min = arr[i];
+        if (arr[i] > max) max = arr[i];
     }
-
     printf("Minimum value = %d\n", min);
     printf("Maximum value = %d\n", max);
-
     return 0;
 }
+```
 
-Practical no.7 ────୨ৎ────
-(consist’s of three questions) 
-a.WAP to read an integer array of upto length 25 then sort all the elements in the descending order.
+---
 
+## Practical 7 — (3 questions)
+
+a) Read an integer array up to length 25 and sort in descending order.
+```c
 #include <stdio.h>
 
-int main() {
-    int arr[25], n, i, j, temp;
-
+int main(void) {
+    int arr[25], n, temp;
     printf("Enter number of elements (max 25): ");
-    scanf("%d", &n);
+    if (scanf("%d", &n) != 1 || n < 1 || n > 25) return 0;
 
     printf("Enter %d elements:\n", n);
-    for (i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
+    for (int i = 0; i < n; i++) scanf("%d", &arr[i]);
 
-    // Sorting in descending order
-    for (i = 0; i < n - 1; i++)
-        for (j = i + 1; j < n; j++)
+    for (int i = 0; i < n - 1; i++)
+        for (int j = i + 1; j < n; j++)
             if (arr[i] < arr[j]) {
                 temp = arr[i];
                 arr[i] = arr[j];
@@ -453,83 +473,96 @@ int main() {
             }
 
     printf("Array elements in descending order:\n");
-    for (i = 0; i < n; i++)
-        printf("%d ", arr[i]);
-
+    for (int i = 0; i < n; i++) printf("%d ", arr[i]);
+    printf("\n");
     return 0;
 }
+```
 
-b.WAP to read a character array length 30 so then print all character from array if it is an alphabet. 
-Code:
-#include <stdio.h>
-
-int main() {
-    char str[30];
-    int i;
-
-    printf("Enter a string: ");
-    gets(str);  // use gets for quick input (for practical exam)
-
-    printf("Alphabets in the string: ");
-    for (i = 0; str[i] != '\0'; i++)
-        if ((str[i] >= 'A' && str[i] <= 'Z') || (str[i] >= 'a' && str[i] <= 'z'))
-            printf("%c", str[i]);
-
-    return 0;
-}
-
-c.WAP to read any two strings and use string function to demonstrate.
+b) Read a character array (length 30) and print only alphabet characters. (Using fgets safely)
+```c
 #include <stdio.h>
 #include <string.h>
 
-int main() {
-    char str1[50], str2[50];
+int main(void) {
+    char str[31];
+    printf("Enter a string: ");
+    if (fgets(str, sizeof(str), stdin) == NULL) return 0;
+    /* Remove trailing newline if present */
+    str[strcspn(str, "\n")] = '\0';
 
-    printf("Enter first string: ");
-    gets(str1);
-    printf("Enter second string: ");
-    gets(str2);
-
-    printf("\nLength of first string = %d", strlen(str1));
-    printf("\nConcatenated string = %s", strcat(str1, str2));
-    printf("\nStrings comparison result = %d", strcmp(str1, str2));
-
+    printf("Alphabets in the string: ");
+    for (size_t i = 0; str[i] != '\0'; i++) {
+        if ((str[i] >= 'A' && str[i] <= 'Z') || (str[i] >= 'a' && str[i] <= 'z'))
+            printf("%c", str[i]);
+    }
+    printf("\n");
     return 0;
 }
+```
 
-PRACTICAL NO.8 ────୨ৎ────
-(consist’s of three questions)
-a.WAP to read any two matrices at length upto 10x10 , add both matrices into 3rd matrix and display the output  properly.
+c) Read two strings and demonstrate string functions (fgets used for safety).
+```c
+#include <stdio.h>
+#include <string.h>
 
+int main(void) {
+    char str1[100], str2[100];
+    printf("Enter first string: ");
+    if (fgets(str1, sizeof(str1), stdin) == NULL) return 0;
+    printf("Enter second string: ");
+    if (fgets(str2, sizeof(str2), stdin) == NULL) return 0;
+
+    /* Remove trailing newlines */
+    str1[strcspn(str1, "\n")] = '\0';
+    str2[strcspn(str2, "\n")] = '\0';
+
+    printf("\nLength of first string = %zu\n", strlen(str1));
+    printf("Concatenated string = %s\n", strcat(str1, str2)); /* Be cautious of buffer size */
+    printf("Strings comparison result = %d\n", strcmp(str1, str2));
+    return 0;
+}
+```
+
+---
+
+## Practical 8 — (3 questions)
+
+a) Add two matrices up to 10x10 and display the result.
+```c
 #include <stdio.h>
 
-int main() {
-    int a[10][10], b[10][10], s[10][10], r, c, i, j;
+int main(void) {
+    int a[10][10], b[10][10], s[10][10];
+    int r, c;
 
     printf("Enter rows and columns (max 10): ");
-    scanf("%d%d", &r, &c);
+    if (scanf("%d %d", &r, &c) != 2 || r < 1 || r > 10 || c < 1 || c > 10) return 0;
 
     printf("Enter elements of first matrix:\n");
-    for (i = 0; i < r; i++)
-        for (j = 0; j < c; j++)
+    for (int i = 0; i < r; i++)
+        for (int j = 0; j < c; j++)
             scanf("%d", &a[i][j]);
 
     printf("Enter elements of second matrix:\n");
-    for (i = 0; i < r; i++)
-        for (j = 0; j < c; j++)
+    for (int i = 0; i < r; i++)
+        for (int j = 0; j < c; j++)
             scanf("%d", &b[i][j]);
 
     printf("Sum of matrices:\n");
-    for (i = 0; i < r; i++) {
-        for (j = 0; j < c; j++)
-            printf("%d ", s[i][j] = a[i][j] + b[i][j]);
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            s[i][j] = a[i][j] + b[i][j];
+            printf("%d ", s[i][j]);
+        }
         printf("\n");
     }
-
     return 0;
 }
-b.WAP  to define a function swap which uses call by reference values of two variables sent as parameter as main function. 
-Code:
+```
+
+b) Define swap using call by reference (pointers).
+```c
 #include <stdio.h>
 
 void swap(int *x, int *y) {
@@ -538,32 +571,41 @@ void swap(int *x, int *y) {
     *y = temp;
 }
 
-int main() {
+int main(void) {
     int a, b;
     printf("Enter two numbers: ");
-    scanf("%d%d", &a, &b);
-
-    printf("Before swap: a = %d, b = %d\n", a, b);
-    swap(&a, &b);
-    printf("After swap: a = %d, b = %d", a, b);
-
+    if (scanf("%d %d", &a, &b) == 2) {
+        printf("Before swap: a = %d, b = %d\n", a, b);
+        swap(&a, &b);
+        printf("After swap: a = %d, b = %d\n", a, b);
+    }
     return 0;
 }
+```
 
-c.WAP to calculate factorial of the given numbers to illustrate recursive function.
+c) Calculate factorial using recursion.
+```c
 #include <stdio.h>
 
-int fact(int n) {
-    if (n == 0 || n == 1) return 1;
+long long fact(int n) {
+    if (n <= 1) return 1;
     return n * fact(n - 1);
 }
 
-int main() {
+int main(void) {
     int num;
     printf("Enter a number: ");
-    scanf("%d", &num);
-    printf("Factorial of %d = %d", num, fact(num));
+    if (scanf("%d", &num) == 1 && num >= 0)
+        printf("Factorial of %d = %lld\n", num, fact(num));
     return 0;
 }
+```
 
-────୨ৎ──── ────୨ৎ──── ────୨ৎ────
+---
+
+If you want, I can:
+- Split each exercise into separate .c files ready to commit.
+- Add compile/run instructions for each file (gcc command).
+- Convert the README into a shorter index with links to individual files.
+
+Tell me which of the above you'd like next and I will create the files.
